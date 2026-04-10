@@ -1,0 +1,2137 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForgeFab AI Design Hub | Automation & Data Analytics</title>
+ 
+<meta name="description" content="ForgeFab AI Design Hub — helping businesses streamline operations with smart workflow automation and unlock actionable insights through advanced data analytics.">
+<meta property="og:title" content="ForgeFab AI Design Hub | Automation & Data Analytics">
+<meta property="og:description" content="Smart automation and data analytics solutions that turn complexity into competitive advantage.">
+<meta property="og:url" content="mailto:forgefab24@gmail.com">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ForgeFab AI Design Hub | Automation & Data Analytics">
+<meta name="twitter:description" content="Smart automation and data analytics solutions that turn complexity into competitive advantage.">
+<meta property="og:image" content="https://forgefab-ai-design-hub.vercel.app/og-preview.png">
+<meta name="twitter:image" content="https://forgefab-ai-design-hub.vercel.app/og-preview.png">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forgefab-ai-design-hub.vercel.app/">
+
+<!-- Schema.org structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "ForgeFab",
+  "url": "https://forgefab-ai-design-hub.vercel.app/",
+  "email": "forgefab24@gmail.com",
+  "jobTitle": "AI & Data Automation Specialist",
+  "description": "Helping businesses streamline operations with smart workflow automation and unlock actionable insights through advanced data analytics.",
+  "knowsAbout": ["Workflow Automation", "Data Analytics", "Business Intelligence", "Custom Dashboards", "Mechanical Product Design", "Technical Drafting", "CAD/CAM"],
+  "offers": [
+    {"@type": "Offer", "name": "Workflow Automation", "description": "Build intelligent automation pipelines using Make, Zapier, n8n, and Python."},
+    {"@type": "Offer", "name": "Data Analytics & BI", "description": "Custom dashboards and KPI tracking using Power BI, Tableau, SQL, and Python."},
+    {"@type": "Offer", "name": "Product Designing in Mechanics", "description": "End-to-end mechanical product design from concept to prototype using SolidWorks and AutoCAD."},
+    {"@type": "Offer", "name": "Drafting Designer in Mechanics", "description": "Professional mechanical drafting and technical drawing services meeting industry standards."}
+  ],
+  "review": [
+    {"@type": "Review", "author": {"@type": "Person", "name": "Sarah Kim"}, "reviewRating": {"@type": "Rating", "ratingValue": "5"}, "reviewBody": "ForgeFab automated our entire invoicing workflow. Absolutely transformative."},
+    {"@type": "Review", "author": {"@type": "Person", "name": "Marcus Rodriguez"}, "reviewRating": {"@type": "Rating", "ratingValue": "5"}, "reviewBody": "The analytics dashboard gave us visibility we never had before. Best investment."},
+    {"@type": "Review", "author": {"@type": "Person", "name": "Aisha Johnson"}, "reviewRating": {"@type": "Rating", "ratingValue": "5"}, "reviewBody": "Incredible attention to detail. The ML model was spot-on 94% accurate."}
+  ]
+}
+</script>
+ 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap&font-display=swap" rel="stylesheet">
+ 
+<style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ 
+:root {
+  --primary: #00f0ff;
+  --secondary: #7b2fff;
+  --accent: #ff6b35;
+  --dark: #0a0a1a;
+  --darker: #050510;
+  --card-bg: rgba(15, 15, 40, 0.7);
+  --text: #e0e0f0;
+  --text-muted: #a0a0c0;
+  --glow-primary: 0 0 30px rgba(0, 240, 255, 0.3);
+  --glow-secondary: 0 0 30px rgba(123, 47, 255, 0.3);
+}
+ 
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--darker);
+}
+ 
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--darker); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+ 
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--darker);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+ 
+canvas#hero-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+ 
+.hero-fallback-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 20% 50%, rgba(0,240,255,0.07) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(123,47,255,0.07) 0%, transparent 60%),
+              radial-gradient(ellipse at 50% 80%, rgba(255,107,53,0.05) 0%, transparent 50%);
+}
+ 
+#nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  background: rgba(5, 5, 16, 0.8);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+  transition: all 0.3s ease;
+}
+ 
+#nav.scrolled {
+  padding: 0.6rem 2rem;
+  background: rgba(5, 5, 16, 0.95);
+}
+ 
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+ 
+.logo span {
+  -webkit-text-fill-color: var(--accent);
+}
+ 
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
+}
+ 
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s;
+  position: relative;
+}
+ 
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s;
+}
+ 
+.nav-links a:hover { color: var(--primary); }
+.nav-links a:hover::after { width: 100%; }
+ 
+.nav-cta {
+  padding: 0.5rem 1.5rem !important;
+  background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+  border-radius: 50px;
+  color: var(--dark) !important;
+  font-weight: 600 !important;
+  -webkit-text-fill-color: initial;
+}
+ 
+.nav-cta::after { display: none !important; }
+ 
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+ 
+.hamburger span {
+  width: 25px;
+  height: 2px;
+  background: var(--text);
+  transition: all 0.3s;
+  display: block;
+}
+ 
+section {
+  position: relative;
+  z-index: 1;
+}
+ 
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+}
+ 
+.hero-content {
+  text-align: center;
+  max-width: 900px;
+  position: relative;
+  z-index: 2;
+}
+ 
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.8s ease forwards;
+}
+ 
+.hero-badge .dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+ 
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.8s ease 0.2s forwards;
+  opacity: 0;
+}
+ 
+.hero h1 .gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+ 
+.hero p {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 650px;
+  margin: 0 auto 2.5rem;
+  animation: fadeInUp 0.8s ease 0.4s forwards;
+  opacity: 0;
+}
+ 
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease 0.6s forwards;
+  opacity: 0;
+}
+ 
+.btn {
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  font-family: 'Inter', sans-serif;
+}
+ 
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: var(--dark);
+  box-shadow: var(--glow-primary);
+}
+ 
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 50px rgba(0, 240, 255, 0.5);
+}
+ 
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+ 
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+ 
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: bounce 2s infinite;
+}
+ 
+.scroll-indicator .mouse {
+  width: 24px;
+  height: 38px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  position: relative;
+}
+ 
+.scroll-indicator .mouse::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 2px;
+  animation: scrollWheel 2s infinite;
+}
+ 
+.scroll-indicator span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+ 
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+ 
+.section-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+ 
+.section-header h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+ 
+.section-header p {
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+ 
+.services {
+  padding: 6rem 2rem;
+  background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.02), transparent);
+}
+ 
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+ 
+.service-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 2.5rem;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+ 
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+ 
+.service-card:hover::before { transform: scaleX(1); }
+ 
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 240, 255, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), var(--glow-primary);
+}
+ 
+.service-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(123, 47, 255, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(0, 240, 255, 0.1);
+}
+ 
+.service-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+ 
+.service-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+ 
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+ 
+.service-tags span {
+  padding: 0.25rem 0.75rem;
+  background: rgba(0, 240, 255, 0.05);
+  border: 1px solid rgba(0, 240, 255, 0.1);
+  border-radius: 50px;
+  font-size: 0.75rem;
+  color: var(--primary);
+}
+ 
+.stats {
+  padding: 4rem 2rem;
+  position: relative;
+}
+ 
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+ 
+.stat-card {
+  text-align: center;
+  padding: 2rem;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+ 
+.stat-card:hover {
+  border-color: rgba(0, 240, 255, 0.2);
+  transform: translateY(-4px);
+}
+ 
+.stat-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+ 
+.stat-label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+ 
+.process {
+  padding: 6rem 2rem;
+}
+ 
+.process-timeline {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+ 
+.process-timeline::before {
+  content: '';
+  position: absolute;
+  left: 30px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--primary), var(--secondary), var(--accent));
+}
+ 
+.process-step {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  position: relative;
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.6s ease;
+}
+ 
+.process-step.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+ 
+.step-number {
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+  border-radius: 50%;
+  background: var(--darker);
+  border: 2px solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--primary);
+  z-index: 1;
+  box-shadow: var(--glow-primary);
+}
+ 
+.step-content {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 2rem;
+  flex: 1;
+  transition: all 0.3s ease;
+}
+ 
+.step-content:hover {
+  border-color: rgba(0, 240, 255, 0.15);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+ 
+.step-content h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+ 
+.step-content p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+ 
+.tools {
+  padding: 6rem 2rem;
+  background: linear-gradient(180deg, transparent, rgba(123, 47, 255, 0.02), transparent);
+}
+ 
+.tools-orbit {
+  max-width: 600px;
+  height: 600px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+.tools-center {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--dark);
+  z-index: 2;
+  box-shadow: 0 0 60px rgba(0, 240, 255, 0.3);
+  text-align: center;
+  position: absolute;
+}
+ 
+.tool-node {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 16px;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text);
+  flex-direction: column;
+  gap: 4px;
+  will-change: transform;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+ 
+.tool-node:hover {
+  border-color: var(--primary);
+  box-shadow: var(--glow-primary);
+  z-index: 10;
+}
+ 
+.tool-node .tool-icon {
+  font-size: 1.5rem;
+}
+ 
+.portfolio {
+  padding: 6rem 2rem;
+}
+ 
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+ 
+.portfolio-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+ 
+.portfolio-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 240, 255, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+ 
+.portfolio-preview {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.portfolio-preview canvas {
+  width: 100%;
+  height: 100%;
+}
+ 
+.portfolio-info {
+  padding: 1.5rem;
+}
+ 
+.portfolio-info h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+ 
+.portfolio-info p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+ 
+.portfolio-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+ 
+.portfolio-tags span {
+  padding: 0.2rem 0.6rem;
+  background: rgba(123, 47, 255, 0.1);
+  border: 1px solid rgba(123, 47, 255, 0.2);
+  border-radius: 50px;
+  font-size: 0.7rem;
+  color: var(--secondary);
+}
+ 
+.portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+.portfolio-link:hover {
+  background: rgba(0,240,255,0.08);
+  border-color: var(--primary);
+}
+ 
+.testimonials {
+  padding: 6rem 2rem;
+  background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.02), transparent);
+}
+ 
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+ 
+.testimonial-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+ 
+.testimonial-card:hover {
+  border-color: rgba(0, 240, 255, 0.15);
+  transform: translateY(-4px);
+}
+ 
+.testimonial-card .quote-icon {
+  font-size: 2rem;
+  color: var(--primary);
+  opacity: 0.3;
+  margin-bottom: 1rem;
+}
+ 
+.testimonial-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+ 
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+ 
+.author-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--dark);
+}
+ 
+.author-info h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+ 
+.author-info span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+ 
+.stars {
+  color: #ffd700;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+ 
+.cta {
+  padding: 8rem 2rem;
+  text-align: center;
+  position: relative;
+}
+ 
+.cta-box {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 4rem 3rem;
+  background: var(--card-bg);
+  border: 1px solid rgba(0, 240, 255, 0.1);
+  border-radius: 30px;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.cta-box::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.05) 0%, transparent 50%);
+  animation: rotateGradient 10s linear infinite;
+}
+ 
+.cta-box h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+ 
+.cta-box p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  position: relative;
+  z-index: 1;
+}
+ 
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+ 
+footer {
+  padding: 4rem 2rem 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--darker);
+}
+ 
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+ 
+.footer-brand p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  max-width: 300px;
+}
+ 
+.footer-col h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+ 
+.footer-col a {
+  display: block;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.3rem 0;
+  transition: color 0.3s;
+}
+ 
+.footer-col a:hover { color: var(--primary); }
+ 
+.social-links {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+ 
+.social-links a {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: all 0.3s;
+}
+ 
+.social-links a:hover {
+  background: rgba(0, 240, 255, 0.1);
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+ 
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+ 
+.footer-bottom a {
+  color: var(--primary);
+  text-decoration: none;
+}
+ 
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+ 
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+ 
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+ 
+@keyframes scrollWheel {
+  0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+}
+ 
+@keyframes rotateGradient {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+ 
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+ 
+/* Responsive */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: rgba(5, 5, 16, 0.98);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    transition: right 0.4s ease;
+    border-left: 1px solid rgba(0, 240, 255, 0.1);
+  }
+ 
+  .nav-links.active { right: 0; }
+  
+  .hero { padding: 5rem 1.5rem 3rem; }
+  
+  .services-grid,
+  .portfolio-grid,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+ 
+  .tools-orbit {
+    height: 400px;
+  }
+ 
+  .tool-node {
+    width: 55px;
+    height: 55px;
+    font-size: 0.55rem;
+  }
+ 
+  .tools-center {
+    width: 90px;
+    height: 90px;
+    font-size: 0.8rem;
+  }
+}
+ 
+@media (max-width: 480px) {
+  .footer-content { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .cta-box { padding: 2.5rem 1.5rem; }
+}
+ 
+
+/* ===== CONTACT FORM ===== */
+.contact-form {
+  margin-top: 2.5rem;
+  text-align: left;
+  position: relative;
+  z-index: 1;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.3px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.85rem 1.1rem;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  outline: none;
+  width: 100%;
+}
+
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238888aa' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+.form-group select option {
+  background: #0f0f28;
+  color: var(--text);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
+  background: rgba(0, 240, 255, 0.04);
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.08);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.form-group input.error,
+.form-group textarea.error {
+  border-color: #ff4d6d;
+  box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.1);
+}
+
+.form-submit-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 1.05rem;
+  padding: 1rem 2rem;
+  margin-top: 0.5rem;
+  position: relative;
+}
+
+.form-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.form-status {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.form-status.success {
+  background: rgba(0, 240, 180, 0.1);
+  border: 1px solid rgba(0, 240, 180, 0.3);
+  color: #00f0b4;
+}
+
+.form-status.error {
+  background: rgba(255, 77, 109, 0.1);
+  border: 1px solid rgba(255, 77, 109, 0.3);
+  color: #ff4d6d;
+}
+
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+
+/* Skip to content (accessibility) */
+.skip-to-content {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: var(--primary);
+  color: var(--dark);
+  padding: 0.6rem 1.2rem;
+  border-radius: 0 0 8px 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+.skip-to-content:focus { top: 0; }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .process-step { opacity: 1 !important; transform: none !important; }
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+ 
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+ 
+.glow-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  margin: 1rem auto;
+  border-radius: 2px;
+}
+ 
+/* Custom cursor */
+.cursor-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+}
+</style>
+</head>
+<body>
+ 
+<a href="#hero" class="skip-to-content">Skip to main content</a>
+<div class="cursor-glow" id="cursorGlow"></div>
+ 
+<div class="hero-fallback-bg" id="heroBg"></div>
+ 
+<canvas id="hero-canvas" role="img" aria-label="Animated 3D particle background for ForgeFab AI Design Hub"></canvas>
+ 
+<!-- Navigation -->
+<nav id="nav">
+  <div class="logo">Forge<span>Fab</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+  <button
+    class="hamburger"
+    id="hamburger"
+    aria-label="Toggle navigation"
+    aria-expanded="false"
+    onclick="toggleMenu()"
+  >
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+ 
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Available for Projects
+    </div>
+    <h1>Transform Your Data Into <span class="gradient-text">Automated Intelligence</span></h1>
+    <p>I help businesses streamline operations with smart automation and unlock actionable insights through advanced data analytics — turning complexity into competitive advantage.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn btn-primary">🚀 Start a Project</a>
+      <a href="#portfolio" class="btn btn-outline">View Case Studies →</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="mouse"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+ 
+<!-- Stats -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat-card reveal">
+      <div class="stat-number" data-target="150" data-suffix="+">0</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-number" data-target="98" data-suffix="%">0</div>
+      <div class="stat-label">% Client Satisfaction</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-number" data-target="50" data-suffix="+">0</div>
+      <div class="stat-label">Automations Built</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-number" data-target="12" data-suffix="+">0</div>
+      <div class="stat-label">Million Rows Analyzed</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Services -->
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <div class="section-tag">What I Do</div>
+    <h2>Services That Drive Results</h2>
+    <div class="glow-line"></div>
+    <p>End-to-end solutions from raw data to automated workflows that scale with your business.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">⚡</div>
+      <h3>Workflow Automation</h3>
+      <p>Eliminate repetitive tasks with intelligent automation pipelines. From data entry to complex multi-step workflows — I build systems that run 24/7 without errors.</p>
+      <div class="service-tags">
+        <span>Make/Zapier</span>
+        <span>n8n</span>
+        <span>Python Scripts</span>
+        <span>API Integration</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📊</div>
+      <h3>Data Analytics & BI</h3>
+      <p>Transform raw data into visual stories. Custom dashboards, KPI tracking, and deep-dive analysis that reveal hidden patterns and drive strategic decisions.</p>
+      <div class="service-tags">
+        <span>Power BI</span>
+        <span>Tableau</span>
+        <span>SQL</span>
+        <span>Python/Pandas</span>
+      </div>
+    </div>
+
+
+
+    <div class="service-card reveal">
+      <div class="service-icon">🔗</div>
+      <h3>Custom Dashboards</h3>
+      <p>Interactive, real-time dashboards tailored to your exact needs. Monitor metrics, track KPIs, and make data-driven decisions at a glance.</p>
+      <div class="service-tags">
+        <span>Streamlit</span>
+        <span>Plotly</span>
+        <span>D3.js</span>
+        <span>Grafana</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎨</div>
+      <h3>Product Designing in Mechanics</h3>
+      <p>End-to-end mechanical product design from concept to prototype. I create precise, functional designs that balance engineering requirements with aesthetic excellence — ready for manufacturing.</p>
+      <div class="service-tags">
+        <span>SolidWorks</span>
+        <span>AutoCAD</span>
+        <span>3D Modeling</span>
+        <span>Prototyping</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📐</div>
+      <h3>Drafting Designer in Mechanics</h3>
+      <p>Professional mechanical drafting and technical drawing services. Detailed 2D/3D engineering drawings, assembly plans, and documentation that meet industry standards and manufacturing tolerances.</p>
+      <div class="service-tags">
+        <span>Technical Drawing</span>
+        <span>GD&T</span>
+        <span>AutoCAD</span>
+        <span>CAD/CAM</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Process -->
+<section class="process" id="process">
+  <div class="section-header reveal">
+    <div class="section-tag">How I Work</div>
+    <h2>Proven Process, Real Results</h2>
+    <div class="glow-line"></div>
+    <p>A systematic approach that ensures quality, transparency, and on-time delivery every time.</p>
+  </div>
+  <div class="process-timeline">
+    <div class="process-step reveal">
+      <div class="step-number">01</div>
+      <div class="step-content">
+        <h3>Discovery & Analysis</h3>
+        <p>Deep dive into your current workflows, data sources, and pain points. I map out exactly where automation and analytics can create the most impact.</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">02</div>
+      <div class="step-content">
+        <h3>Architecture & Design</h3>
+        <p>Design the optimal solution architecture — selecting the right tools, databases, and automation frameworks for your specific needs and scale.</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">03</div>
+      <div class="step-content">
+        <h3>Build & Iterate</h3>
+        <p>Develop the solution in sprints with regular demos. You see progress weekly, provide feedback, and we refine until it's perfect.</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">04</div>
+      <div class="step-content">
+        <h3>Deploy & Optimize</h3>
+        <p>Launch into production with monitoring, documentation, and training. Plus ongoing support to ensure everything runs smoothly and scales with you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Tools -->
+<section class="tools" id="tools">
+  <div class="section-header reveal">
+    <div class="section-tag">Tech Stack</div>
+    <h2>Tools & Technologies</h2>
+    <div class="glow-line"></div>
+  </div>
+  <div class="tools-orbit reveal" id="toolsOrbit">
+    <div class="tools-center">Forge<br>Fab</div>
+  </div>
+</section>
+ 
+<!-- Portfolio -->
+<section class="portfolio" id="portfolio">
+  <div class="section-header reveal">
+    <div class="section-tag">Recent Work</div>
+    <h2>Featured Projects</h2>
+    <div class="glow-line"></div>
+    <p>Real solutions that delivered measurable impact for real businesses.</p>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-card reveal">
+      <div class="portfolio-preview" id="project-canvas-1">
+        <canvas role="img" aria-label="3D visualization for E-Commerce Analytics Dashboard project"></canvas>
+      </div>
+      <div class="portfolio-info">
+        <h3>E-Commerce Analytics Dashboard</h3>
+        <p>Built a real-time dashboard tracking $2M+ monthly revenue, customer behavior, and inventory optimization for a growing D2C brand.</p>
+        <div class="portfolio-tags">
+          <span>Power BI</span><span>SQL</span><span>Python</span><span>Airflow</span>
+        </div>
+        <a href="#contact" class="portfolio-link">Inquire about this project →</a>
+      </div>
+    </div>
+    <div class="portfolio-card reveal">
+      <div class="portfolio-preview" id="project-canvas-2">
+        <canvas role="img" aria-label="3D visualization for AI-Powered Lead Scoring System project"></canvas>
+      </div>
+      <div class="portfolio-info">
+        <h3>AI-Powered Lead Scoring System</h3>
+        <p>Developed ML model that increased sales conversion by 35% through predictive lead scoring and automated follow-up workflows.</p>
+        <div class="portfolio-tags">
+          <span>Scikit-learn</span><span>n8n</span><span>API</span><span>CRM</span>
+        </div>
+        <a href="#contact" class="portfolio-link">Inquire about this project →</a>
+      </div>
+    </div>
+    <div class="portfolio-card reveal">
+      <div class="portfolio-preview" id="project-canvas-3">
+        <canvas role="img" aria-label="3D visualization for Automated Financial Reporting project"></canvas>
+      </div>
+      <div class="portfolio-info">
+        <h3>Automated Financial Reporting</h3>
+        <p>Replaced 40 hours/week of manual reporting with automated pipelines, generating comprehensive financial reports with zero human intervention.</p>
+        <div class="portfolio-tags">
+          <span>Python</span><span>Make</span><span>BigQuery</span><span>Tableau</span>
+        </div>
+        <a href="#contact" class="portfolio-link">Inquire about this project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header reveal">
+    <div class="section-tag">Client Love</div>
+    <h2>What People Say</h2>
+    <div class="glow-line"></div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="quote-icon">❝</div>
+      <p>ForgeFab automated our entire invoicing workflow. What used to take 3 team members 10 hours a week now runs completely on its own. Absolutely transformative.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SK</div>
+        <div class="author-info">
+          <h4>Sarah Kim</h4>
+          <span>COO, TechVentures Inc.</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="quote-icon">❝</div>
+      <p>The analytics dashboard gave us visibility we never had before. We spotted a $200K revenue leak in the first week and fixed it. Best investment we've made.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MR</div>
+        <div class="author-info">
+          <h4>Marcus Rodriguez</h4>
+          <span>CEO, DataFlow Commerce</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="quote-icon">❝</div>
+      <p>Incredible attention to detail and deep technical knowledge. The ML model for our customer churn prediction was spot-on 94% accurate. Highly recommend!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AJ</div>
+        <div class="author-info">
+          <h4>Aisha Johnson</h4>
+          <span>VP of Analytics, GrowthLab</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- CTA / Contact -->
+<section class="cta" id="contact">
+  <div class="cta-box reveal">
+    <h2>Ready to <span class="gradient-text">Automate & Optimize</span>?</h2>
+    <p>Fill in the form below — your message lands directly in my inbox. I'll get back to you within 24 hours.</p>
+
+    <!-- Contact Form -->
+    <form id="contactForm" class="contact-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cf-name">Your Name</label>
+          <input type="text" id="cf-name" name="from_name" placeholder="John Smith" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="cf-email">Your Email</label>
+          <input type="email" id="cf-email" name="reply_to" placeholder="john@company.com" required autocomplete="email">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cf-service">Service Needed</label>
+        <select id="cf-service" name="service">
+          <option value="" disabled selected>Select a service...</option>
+          <option value="Workflow Automation">⚡ Workflow Automation</option>
+          <option value="Data Analytics & BI">📊 Data Analytics & BI</option>
+          <option value="Custom Dashboards">🔗 Custom Dashboards</option>
+          <option value="Product Designing in Mechanics">🎨 Product Designing in Mechanics</option>
+          <option value="Drafting Designer in Mechanics">📐 Drafting Designer in Mechanics</option>
+          <option value="Other">💬 Other / Not Sure</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cf-budget">Budget Range</label>
+          <select id="cf-budget" name="budget">
+            <option value="" disabled selected>Select budget...</option>
+            <option value="Under $500">Under $500</option>
+            <option value="$500 - $1,000">$500 – $1,000</option>
+            <option value="$1,000 - $5,000">$1,000 – $5,000</option>
+            <option value="$5,000+">$5,000+</option>
+            <option value="Let's discuss">Let's discuss</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cf-timeline">Timeline</label>
+          <select id="cf-timeline" name="timeline">
+            <option value="" disabled selected>Select timeline...</option>
+            <option value="ASAP">ASAP</option>
+            <option value="Within 2 weeks">Within 2 weeks</option>
+            <option value="1 month">1 month</option>
+            <option value="2-3 months">2–3 months</option>
+            <option value="Flexible">Flexible</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cf-message">Project Description</label>
+        <textarea id="cf-message" name="message" rows="4" placeholder="Describe your project, goals, and any specific requirements..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary form-submit-btn" id="submitBtn">
+        <span id="btnText">🚀 Send My Order</span>
+        <span id="btnSpinner" style="display:none;">⏳ Sending...</span>
+      </button>
+      <div id="formStatus" class="form-status" style="display:none;"></div>
+    </form>
+
+  </div>
+</section>
+ 
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="logo">Forge<span>Fab</span></div>
+      <p>Transforming businesses through intelligent automation and data-driven insights. Your partner in digital excellence.</p>
+      <div class="social-links">
+        <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener" aria-label="LinkedIn profile">💼</a>
+        <a href="https://github.com/YOUR_USERNAME" target="_blank" rel="noopener" aria-label="GitHub profile">⌨️</a>
+        <a href="https://twitter.com/YOUR_HANDLE" target="_blank" rel="noopener" aria-label="Twitter / X profile">🐦</a>
+        <a href="mailto:forgefab24@gmail.com?subject=New%20Project%20Order%20-%20ForgeFab%20AI%20Design%20Hub&body=Hi%20ForgeFab%20Team%2C%0A%0AI%20would%20like%20to%20place%20an%20order%20for%20your%20services.%0A%0AProject%20Details%3A%0A----------------%0AService%20Needed%3A%20%0ABudget%3A%20%0ATimeline%3A%20%0ADescription%3A%20%0A%0ALooking%20forward%20to%20hearing%20from%20you!%0A%0ABest%20regards%2C%0A"mailto:forgefab24@gmail.com"body=Hi%20ForgeFab%20Team%2C%0A%0AI%20would%20like%20to%20place%20an%20order%20for%20your%20services.%0A%0A%F0%9F%93%8C%20Project%20Details%3A%0A----------------------------%0AService%20Needed%3A%20%5Be.g.%20Workflow%20Automation%20%2F%20Data%20Analytics%20%2F%20AI%20%26%20ML%5D%0ABudget%3A%20%5BYour%20budget%5D%0ATimeline%3A%20%5BExpected%20deadline%5D%0ADescription%3A%20%5BBrief%20description%20of%20your%20project%5D%0A%0ALooking%20forward%20to%20hearing%20from%20you!%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D" title="Email Me">📧</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Workflow Automation</a>
+      <a href="#services">Data Analytics & BI</a>
+      <a href="#services">Custom Dashboards</a>
+      <a href="#services">Product Designing</a>
+      <a href="#services">Mechanical Drafting</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#portfolio">Case Studies</a>
+      <a href="#contact">Work With Me</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="mailto:forgefab24@gmail.com?subject=New%20Project%20Order%20-%20ForgeFab%20AI%20Design%20Hub&body=Hi%20ForgeFab%20Team%2C%0A%0AI%20would%20like%20to%20place%20an%20order%20for%20your%20services.%0A%0AProject%20Details%3A%0A----------------%0AService%20Needed%3A%20%0ABudget%3A%20%0ATimeline%3A%20%0ADescription%3A%20%0A%0ALooking%20forward%20to%20hearing%20from%20you!%0A%0ABest%20regards%2C%0A"mailto:forgefab24@gmail.com"body=Hi%20ForgeFab%20Team%2C%0A%0AI%20would%20like%20to%20place%20an%20order%20for%20your%20services.%0A%0A%F0%9F%93%8C%20Project%20Details%3A%0A----------------------------%0AService%20Needed%3A%20%5Be.g.%20Workflow%20Automation%20%2F%20Data%20Analytics%20%2F%20AI%20%26%20ML%5D%0ABudget%3A%20%5BYour%20budget%5D%0ATimeline%3A%20%5BExpected%20deadline%5D%0ADescription%3A%20%5BBrief%20description%20of%20your%20project%5D%0A%0ALooking%20forward%20to%20hearing%20from%20you!%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D">Email Me</a>
+      <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/YOUR_USERNAME" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:forgefab24@gmail.com?subject=New%20Project%20Order%20-%20ForgeFab%20AI%20Design%20Hub&body=Hi%20ForgeFab%20Team%2C%0A%0AI%20would%20like%20to%20place%20an%20order%20for%20your%20services.%0A%0AProject%20Details%3A%0A----------------%0AService%20Needed%3A%20%0ABudget%3A%20%0ATimeline%3A%20%0ADescription%3A%20%0A%0ALooking%20forward%20to%20hearing%20from%20you!%0A%0ABest%20regards%2C%0A"mailto:forgefab24@gmail.com"body=Hi%20ForgeFab%20Team%2C%0A%0AI%20would%20like%20to%20place%20an%20order%20for%20your%20services.%0A%0A%F0%9F%93%8C%20Project%20Details%3A%0A----------------------------%0AService%20Needed%3A%20%5Be.g.%20Workflow%20Automation%20%2F%20Data%20Analytics%20%2F%20AI%20%26%20ML%5D%0ABudget%3A%20%5BYour%20budget%5D%0ATimeline%3A%20%5BExpected%20deadline%5D%0ADescription%3A%20%5BBrief%20description%20of%20your%20project%5D%0A%0ALooking%20forward%20to%20hearing%20from%20you!%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D">Contact Me</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span id="copyright-year"></span> <a href="mailto:forgefab24@gmail.com?subject=New%20Project%20Order%20-%20ForgeFab%20AI%20Design%20Hub&body=Hi%20ForgeFab%20Team%2C%0A%0AI%20would%20like%20to%20place%20an%20order%20for%20your%20services.%0A%0AProject%20Details%3A%0A----------------%0AService%20Needed%3A%20%0ABudget%3A%20%0ATimeline%3A%20%0ADescription%3A%20%0A%0ALooking%20forward%20to%20hearing%20from%20you!%0A%0ABest%20regards%2C%0A"mailto:forgefab24@gmail.com"body=Hi%20ForgeFab%20Team%2C%0A%0AI%20would%20like%20to%20place%20an%20order%20for%20your%20services.%0A%0A%F0%9F%93%8C%20Project%20Details%3A%0A----------------------------%0AService%20Needed%3A%20%5Be.g.%20Workflow%20Automation%20%2F%20Data%20Analytics%20%2F%20AI%20%26%20ML%5D%0ABudget%3A%20%5BYour%20budget%5D%0ATimeline%3A%20%5BExpected%20deadline%5D%0ADescription%3A%20%5BBrief%20description%20of%20your%20project%5D%0A%0ALooking%20forward%20to%20hearing%20from%20you!%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D">ForgeFab AI Design Hub</a>. All rights reserved. Built with ⚡ and data.</p>
+  </div>
+</footer>
+ 
+<!-- Three.js -->
+<!-- Three.js loaded once, animations paused when off-screen or tab hidden -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+ 
+<script>
+// ============ HERO 3D SCENE (with try/catch fallback) ============
+// Skip heavy Three.js animations if user prefers reduced motion
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+try {
+  const canvas = document.getElementById('hero-canvas');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+ 
+  if (prefersReducedMotion) throw new Error('prefers-reduced-motion: skipping Three.js');
+  document.getElementById('heroBg').style.display = 'none';
+ 
+  const particlesCount = 2000;
+  const positions = new Float32Array(particlesCount * 3);
+  const colors = new Float32Array(particlesCount * 3);
+  const sizes = new Float32Array(particlesCount);
+ 
+  const palette = [
+    [0, 0.94, 1],
+    [0.48, 0.18, 1],
+    [1, 0.42, 0.21],
+    [0.2, 0.2, 0.6],
+  ];
+ 
+  for (let i = 0; i < particlesCount; i++) {
+    const i3 = i * 3;
+    const radius = Math.random() * 15 + 2;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    positions[i3]     = radius * Math.sin(phi) * Math.cos(theta);
+    positions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+    positions[i3 + 2] = radius * Math.cos(phi);
+    const color = palette[Math.floor(Math.random() * palette.length)];
+    colors[i3]     = color[0];
+    colors[i3 + 1] = color[1];
+    colors[i3 + 2] = color[2];
+    sizes[i] = Math.random() * 3 + 1;
+  }
+ 
+  const particlesGeometry = new THREE.BufferGeometry();
+  particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  particlesGeometry.setAttribute('color',    new THREE.BufferAttribute(colors, 3));
+  particlesGeometry.setAttribute('size',     new THREE.BufferAttribute(sizes, 1));
+ 
+  const particlesMaterial = new THREE.PointsMaterial({
+    size: 0.05,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.8,
+    blending: THREE.AdditiveBlending,
+    sizeAttenuation: true,
+  });
+ 
+  const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+  scene.add(particles);
+ 
+  const linesGroup = new THREE.Group();
+  const lineMaterial = new THREE.LineBasicMaterial({
+    color: 0x00f0ff,
+    transparent: true,
+    opacity: 0.06,
+    blending: THREE.AdditiveBlending,
+  });
+ 
+  for (let i = 0; i < 80; i++) {
+    const geometry = new THREE.BufferGeometry();
+    const points = [];
+    const startRadius = Math.random() * 12 + 3;
+    const endRadius   = Math.random() * 12 + 3;
+    const theta1 = Math.random() * Math.PI * 2;
+    const phi1   = Math.acos(2 * Math.random() - 1);
+    const theta2 = Math.random() * Math.PI * 2;
+    const phi2   = Math.acos(2 * Math.random() - 1);
+    points.push(
+      startRadius * Math.sin(phi1) * Math.cos(theta1),
+      startRadius * Math.sin(phi1) * Math.sin(theta1),
+      startRadius * Math.cos(phi1)
+    );
+    points.push(
+      endRadius * Math.sin(phi2) * Math.cos(theta2),
+      endRadius * Math.sin(phi2) * Math.sin(theta2),
+      endRadius * Math.cos(phi2)
+    );
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+    linesGroup.add(new THREE.Line(geometry, lineMaterial));
+  }
+  scene.add(linesGroup);
+ 
+  const geometries = [];
+  const geoMaterials = [
+    new THREE.MeshBasicMaterial({ color: 0x00f0ff, wireframe: true, transparent: true, opacity: 0.15 }),
+    new THREE.MeshBasicMaterial({ color: 0x7b2fff, wireframe: true, transparent: true, opacity: 0.12 }),
+    new THREE.MeshBasicMaterial({ color: 0xff6b35, wireframe: true, transparent: true, opacity: 0.1  }),
+  ];
+ 
+  for (let i = 0; i < 8; i++) {
+    let geometry;
+    const rand = Math.random();
+    if (rand < 0.33)      geometry = new THREE.IcosahedronGeometry(Math.random() * 1.5 + 0.5, 1);
+    else if (rand < 0.66) geometry = new THREE.OctahedronGeometry(Math.random()  * 1.5 + 0.5, 0);
+    else                  geometry = new THREE.TetrahedronGeometry(Math.random() * 1.5 + 0.5, 0);
+ 
+    const mesh = new THREE.Mesh(geometry, geoMaterials[Math.floor(Math.random() * geoMaterials.length)]);
+    const radius = Math.random() * 18 + 5;
+    const theta  = Math.random() * Math.PI * 2;
+    const phi    = Math.acos(2 * Math.random() - 1);
+    mesh.position.set(
+      radius * Math.sin(phi) * Math.cos(theta),
+      radius * Math.sin(phi) * Math.sin(theta),
+      radius * Math.cos(phi)
+    );
+    mesh.userData = {
+      rotSpeed:    (Math.random() - 0.5) * 0.01,
+      orbitSpeed:  (Math.random() - 0.5) * 0.002,
+      orbitRadius: radius,
+      orbitTheta:  theta,
+      orbitPhi:    phi,
+    };
+    scene.add(mesh);
+    geometries.push(mesh);
+  }
+ 
+  camera.position.z = 12;
+ 
+  let mouseX = 0, mouseY = 0;
+  let targetX = 0, targetY = 0;
+ 
+  document.addEventListener('mousemove', (e) => {
+    mouseX = (e.clientX / window.innerWidth)  * 2 - 1;
+    mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+  });
+ 
+  const clock = new THREE.Clock();
+ 
+  let heroAnimating = true;
+
+  // Pause hero when tab is hidden
+  document.addEventListener('visibilitychange', () => {
+    heroAnimating = !document.hidden;
+    if (heroAnimating) animateHero();
+  });
+
+  // Pause hero when scrolled far away
+  const heroObserver = new IntersectionObserver((entries) => {
+    heroAnimating = entries[0].isIntersecting;
+    if (heroAnimating) animateHero();
+  }, { threshold: 0 });
+  heroObserver.observe(document.getElementById('hero'));
+
+  function animateHero() {
+    if (!heroAnimating) return;
+    requestAnimationFrame(animateHero);
+    const elapsed = clock.getElapsedTime();
+    targetX += (mouseX - targetX) * 0.02;
+    targetY += (mouseY - targetY) * 0.02;
+    particles.rotation.y   = elapsed * 0.03 + targetX * 0.3;
+    particles.rotation.x   = elapsed * 0.02 + targetY * 0.3;
+    linesGroup.rotation.y  = elapsed * 0.02 + targetX * 0.2;
+    linesGroup.rotation.x  = elapsed * 0.015 + targetY * 0.2;
+    geometries.forEach(geo => {
+      geo.rotation.x += geo.userData.rotSpeed;
+      geo.rotation.y += geo.userData.rotSpeed * 0.7;
+      geo.userData.orbitTheta += geo.userData.orbitSpeed;
+      geo.position.x = geo.userData.orbitRadius * Math.sin(geo.userData.orbitPhi) * Math.cos(geo.userData.orbitTheta);
+      geo.position.y = geo.userData.orbitRadius * Math.sin(geo.userData.orbitPhi) * Math.sin(geo.userData.orbitTheta);
+      geo.position.z = geo.userData.orbitRadius * Math.cos(geo.userData.orbitPhi);
+    });
+    renderer.render(scene, camera);
+  }
+  animateHero();
+ 
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+ 
+} catch (e) {
+  console.warn('Three.js hero scene failed to initialize:', e);
+}
+ 
+// ============ MINI 3D PROJECT PREVIEWS ============
+window.addEventListener('load', function() {
+  function createMiniScene(containerId, type) {
+    try {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const miniCanvas = container.querySelector('canvas');
+      const w = container.offsetWidth  || 350;
+      const h = container.offsetHeight || 220;
+      const miniRenderer = new THREE.WebGLRenderer({ canvas: miniCanvas, alpha: true, antialias: true });
+      miniRenderer.setSize(w, h);
+      miniRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+ 
+      const miniScene  = new THREE.Scene();
+      const miniCamera = new THREE.PerspectiveCamera(50, w / h, 0.1, 100);
+      miniCamera.position.z = 5;
+ 
+      const color = type === 0 ? 0x00f0ff : type === 1 ? 0x7b2fff : 0xff6b35;
+      let geometry;
+      if      (type === 0) geometry = new THREE.BoxGeometry(1.5, 1.5, 1.5, 4, 4, 4);
+      else if (type === 1) geometry = new THREE.SphereGeometry(1.2, 16, 16);
+      else                 geometry = new THREE.TorusKnotGeometry(1, 0.35, 100, 16);
+ 
+      const material = new THREE.MeshBasicMaterial({ color, wireframe: true, transparent: true, opacity: 0.4 });
+      const mesh = new THREE.Mesh(geometry, material);
+      miniScene.add(mesh);
+ 
+      const innerGeo = type === 0 ? new THREE.BoxGeometry(0.8, 0.8, 0.8) :
+                       type === 1 ? new THREE.SphereGeometry(0.6, 8, 8) :
+                       new THREE.TorusGeometry(0.6, 0.15, 8, 16);
+      const innerMat  = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.15 });
+      const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+      miniScene.add(innerMesh);
+ 
+      const miniParticlesGeo = new THREE.BufferGeometry();
+      const miniPositions    = new Float32Array(300);
+      for (let i = 0; i < 100; i++) {
+        miniPositions[i * 3]     = (Math.random() - 0.5) * 8;
+        miniPositions[i * 3 + 1] = (Math.random() - 0.5) * 8;
+        miniPositions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+      }
+      miniParticlesGeo.setAttribute('position', new THREE.BufferAttribute(miniPositions, 3));
+      const miniParticlesMat = new THREE.PointsMaterial({ color, size: 0.03, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending });
+      const miniParticles    = new THREE.Points(miniParticlesGeo, miniParticlesMat);
+      miniScene.add(miniParticles);
+ 
+      let miniActive = false;
+      const miniObs = new IntersectionObserver((entries) => {
+        miniActive = entries[0].isIntersecting;
+        if (miniActive) animateMini();
+      }, { threshold: 0 });
+      miniObs.observe(container);
+
+      function animateMini() {
+        if (!miniActive) return;
+        requestAnimationFrame(animateMini);
+        mesh.rotation.x      += 0.005;
+        mesh.rotation.y      += 0.008;
+        innerMesh.rotation.x -= 0.003;
+        innerMesh.rotation.y -= 0.005;
+        miniParticles.rotation.y += 0.002;
+        miniRenderer.render(miniScene, miniCamera);
+      }
+      animateMini();
+    } catch(e) {
+      console.warn('Mini scene failed for', containerId, e);
+    }
+  }
+ 
+  createMiniScene('project-canvas-1', 0);
+  createMiniScene('project-canvas-2', 1);
+  createMiniScene('project-canvas-3', 2);
+});
+ 
+// ============ TOOLS ORBIT ============
+const toolsData = [
+  { icon: '🐍', label: 'Python'      },
+  { icon: '📊', label: 'Power BI'    },
+  { icon: '🗃️', label: 'SQL'         },
+  { icon: '⚡', label: 'n8n'         },
+  { icon: '🔄', label: 'Make'        },
+  { icon: '📈', label: 'Tableau'     },
+  { icon: '🧠', label: 'TensorFlow'  },
+  { icon: '🐼', label: 'Pandas'      },
+  { icon: '📦', label: 'Docker'      },
+  { icon: '☁️', label: 'AWS'         },
+  { icon: '🔍', label: 'Scrapy'      },
+  { icon: '📉', label: 'D3.js'       },
+];
+ 
+const orbitContainer = document.getElementById('toolsOrbit');
+ 
+toolsData.forEach((tool) => {
+  const node = document.createElement('div');
+  node.className = 'tool-node';
+  node.innerHTML = `<span class="tool-icon">${tool.icon}</span>${tool.label}`;
+  node.style.position = 'absolute';
+  node.style.left = '50%';
+  node.style.top  = '50%';
+  orbitContainer.appendChild(node);
+});
+ 
+let orbitOffset = 0;
+let orbitActive = false;
+
+const orbitObserver = new IntersectionObserver((entries) => {
+  orbitActive = entries[0].isIntersecting;
+  if (orbitActive) animateOrbit();
+}, { threshold: 0 });
+orbitObserver.observe(orbitContainer);
+
+function animateOrbit() {
+  if (!orbitActive) return;
+  orbitOffset += 0.0008;
+  const r     = window.innerWidth < 768 ? 150 : 250;
+  const nodes = orbitContainer.querySelectorAll('.tool-node');
+  const total = nodes.length;
+  nodes.forEach((node, i) => {
+    const angle = (i / total) * Math.PI * 2 + orbitOffset;
+    const x = r * Math.cos(angle) - 35;
+    const y = r * Math.sin(angle) - 35;
+    node.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  requestAnimationFrame(animateOrbit);
+}
+ 
+// ============ SCROLL REVEAL ============
+const revealElements = document.querySelectorAll('.reveal, .process-step');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealElements.forEach(el => revealObserver.observe(el));
+ 
+// ============ COUNTER ANIMATION ============
+const statNumbers = document.querySelectorAll('.stat-number');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el     = entry.target;
+      const target = parseInt(el.getAttribute('data-target'));
+      const suffix = el.getAttribute('data-suffix') || '';
+      animateCounter(el, target, suffix);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+statNumbers.forEach(el => counterObserver.observe(el));
+ 
+function animateCounter(el, target, suffix) {
+  let current = 0;
+  const increment = target / 60;
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = Math.round(current) + suffix;
+  }, 25);
+}
+ 
+// ============ NAV SCROLL ============
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+ 
+// ============ MOBILE MENU ============
+function toggleMenu() {
+  const links     = document.getElementById('navLinks');
+  const hamburger = document.getElementById('hamburger');
+  const isOpen    = links.classList.toggle('active');
+  hamburger.classList.toggle('active', isOpen);
+  hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+ 
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    const links     = document.getElementById('navLinks');
+    const hamburger = document.getElementById('hamburger');
+    links.classList.remove('active');
+    hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
+  });
+});
+ 
+// ============ CURSOR GLOW ============
+const cursorGlow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', (e) => {
+  cursorGlow.style.left = e.clientX + 'px';
+  cursorGlow.style.top  = e.clientY + 'px';
+});
+ 
+// ============ SMOOTH SCROLL ============
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+ 
+// ============ DYNAMIC COPYRIGHT YEAR ============
+document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+// ===== EMAILJS CONTACT FORM =====
+// EmailJS sends email directly from browser to forgefab24@gmail.com
+// SETUP STEPS (free, 2 minutes):
+//   1. Go to https://www.emailjs.com and create a free account
+//   2. Add a Gmail service → connect forgefab24@gmail.com → copy the Service ID
+//   3. Create an Email Template with these variables:
+//      {{from_name}}, {{reply_to}}, {{service}}, {{budget}}, {{timeline}}, {{message}}
+//      Copy the Template ID
+//   4. Go to Account > API Keys → copy your Public Key
+//   5. Replace the 3 placeholder values below with your real IDs
+
+// ─── REPLACE THESE 3 VALUES WITH YOUR EMAILJS CREDENTIALS ───────────────────
+// Setup guide: https://www.emailjs.com/docs/tutorial/overview/
+// Step 1: emailjs.com → Add Service → Gmail → copy Service ID
+// Step 2: Create Template with {{from_name}} {{reply_to}} {{service}} {{budget}} {{timeline}} {{message}} → copy Template ID
+// Step 3: Account → API Keys → copy Public Key
+const EMAILJS_SERVICE_ID  = 'service_70f6koh';
+const EMAILJS_TEMPLATE_ID = 'template_cslfk4f';
+const EMAILJS_PUBLIC_KEY  = 'oAoTH5tNJFBQ4Ut4K';
+
+// Dev-mode warning: shows banner if keys are not yet configured
+if (EMAILJS_SERVICE_ID === 'YOUR_SERVICE_ID') {
+  const warn = document.createElement('div');
+  warn.style.cssText = 'position:fixed;bottom:1rem;right:1rem;z-index:9999;background:#ff6b35;color:#fff;padding:0.75rem 1.25rem;border-radius:12px;font-size:0.85rem;font-weight:600;max-width:320px;box-shadow:0 4px 20px rgba(0,0,0,0.3)';
+  warn.innerHTML = '⚠️ Contact form not active.<br><span style="font-weight:400;font-size:0.8rem">Set your EmailJS keys in the HTML file.</span>';
+  document.body.appendChild(warn);
+  console.warn('%c[ForgeFab] EmailJS not configured — set EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY', 'color:#ff6b35;font-weight:bold');
+}
+
+(function() {
+  // Load EmailJS SDK dynamically
+  const script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+  script.onload = function() {
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+  };
+  document.head.appendChild(script);
+})();
+
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const form      = this;
+  const submitBtn = document.getElementById('submitBtn');
+  const btnText   = document.getElementById('btnText');
+  const btnSpinner = document.getElementById('btnSpinner');
+  const status    = document.getElementById('formStatus');
+
+  // Basic validation
+  let valid = true;
+  ['cf-name', 'cf-email', 'cf-message'].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('error');
+    if (!el.value.trim()) { el.classList.add('error'); valid = false; }
+  });
+  if (!valid) {
+    showStatus('error', '⚠️ Please fill in your name, email, and project description.');
+    return;
+  }
+
+  // Email format check
+  const emailEl = document.getElementById('cf-email');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
+    emailEl.classList.add('error');
+    showStatus('error', '⚠️ Please enter a valid email address.');
+    return;
+  }
+
+  // Sending state
+  submitBtn.disabled = true;
+  btnText.style.display = 'none';
+  btnSpinner.style.display = 'inline';
+  status.style.display = 'none';
+
+  const templateParams = {
+    from_name : document.getElementById('cf-name').value.trim(),
+    reply_to  : document.getElementById('cf-email').value.trim(),
+    service   : document.getElementById('cf-service').value || 'Not specified',
+    budget    : document.getElementById('cf-budget').value  || 'Not specified',
+    timeline  : document.getElementById('cf-timeline').value || 'Not specified',
+    message   : document.getElementById('cf-message').value.trim(),
+  };
+
+  try {
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+    showStatus('success', '✅ Message sent! I\'ll get back to you within 24 hours.');
+    form.reset();
+  } catch (err) {
+    console.error('EmailJS error:', err);
+    console.error('EmailJS error:', err);
+    showStatus('error', '❌ Something went wrong. <a href="mailto:forgefab24@gmail.com" style="color:inherit;text-decoration:underline">Click here to email directly</a> instead.');
+  } finally {
+    submitBtn.disabled = false;
+    btnText.style.display = 'inline';
+    btnSpinner.style.display = 'none';
+  }
+});
+
+function showStatus(type, message) {
+  const el = document.getElementById('formStatus');
+  el.className = 'form-status ' + type;
+  el.textContent = message;
+  el.style.display = 'block';
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+</script>
